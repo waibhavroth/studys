@@ -1,17 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>NoteVault — Verified Academic Archive</title>
+  <title>NoteVault — College Study Notes, Assignments & Past Papers | Vaibhav Rathod</title>
+  <meta name="description" content="Free verified academic archive for engineering and college students. Browse, preview, and download semester-wise PDF notes, handwritten photo notes, assignments, and past exam papers." />
+  <meta name="keywords" content="NoteVault, college notes PDF, semester notes, past exam papers, engineering notes, study materials, Vaibhav Rathod" />
+  <link rel="canonical" href="https://notes.waibhav.online/" />
+
+  <!-- Open Graph (WhatsApp, LinkedIn & Social Previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://notes.waibhav.online/" />
+  <meta property="og:title" content="NoteVault — Verified Academic Archive" />
+  <meta property="og:description" content="Download shared semester-wise PDF notes, assignments, and sample exam papers." />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "NoteVault",
+    "url": "https://notes.waibhav.online/",
+    "author": {
+      "@type": "Person",
+      "name": "Vaibhav Rathod"
+    },
+    "description": "Shared college study notes, assignments, and past papers across Semesters 1 to 8."
+  }
+  </script>
+
+  <!-- Styles & Fonts -->
   <link rel="stylesheet" href="styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <!-- Supabase & PDF.js -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-<body>
+
+  
 
   <!-- Top Navbar -->
   <header class="navbar">
