@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>NoteVault — Verified Academic Archive</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Supabase & PDF.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#" class="logo" id="logoReset">
+          <span class="logo-icon"><i class="fa-solid fa-book-open"></i></span>
+          <span>NoteVault</span>
+        </a>
+        <nav class="nav-links">
+          <button type="button" class="nav-tab active" id="navBrowse">Browse</button>
+          <button type="button" class="nav-tab" id="navFeed">
+            Community <span class="nav-dot" id="feedUnreadDot" style="display: none;"></span>
+          </button>
+          <button type="button" class="nav-tab" id="navMyUploads" style="display: none;">My Uploads</button>
+        </nav>
+      </div>
+
+      <div class="search-wrap" id="searchBarWrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search by subject, code, title, or author..." />
+      </div>
+
+      <div class="nav-right">
+        <span id="userEmailBadge" class="user-pill" style="display: none;"></span>
+        <button type="button" class="btn-ghost" id="authBtn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Login</span>
+        </button>
+        <button type="button" class="btn-primary" id="openUploadModal">
+          <i class="fa-solid fa-cloud-arrow-up"></i> <span>Upload</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-text">
+        <h1>Study Resources</h1>
+        <p>Browse, preview, bookmark, and download shared notes, assignments, and past papers across Semesters 1–8.</p>
+      </div>
+      <div class="archive-badge">
+        <span class="archive-label">VERIFIED ARCHIVE</span>
+        <strong id="archiveCount">0 Materials • 8 Semesters</strong>
+      </div>
+    </section>
+
+    <!-- Filter & Sort Controls -->
+    <section class="controls-bar" id="controlsBar">
+      <div class="category-pills" id="filterTabs">
+        <button type="button" class="pill active" data-category="all">All Materials</button>
+        <button type="button" class="pill" data-category="saved" id="savedFilterPill">
+          <i class="fa-solid fa-bookmark"></i> Saved (<span id="savedCountBadge">0</span>)
+        </button>
+        <button type="button" class="pill" data-category="PDF Notes"><i class="fa-regular fa-file-lines"></i> PDF Notes</button>
+        <button type="button" class="pill" data-category="Photo Notes"><i class="fa-regular fa-image"></i> Photo Notes</button>
+        <button type="button" class="pill" data-category="Assignments"><i class="fa-regular fa-clipboard"></i> Assignments</button>
+        <button type="button" class="pill" data-category="Sample Papers"><i class="fa-regular fa-file-code"></i> Sample Papers</button>
+      </div>
+
+      <div class="select-group">
+        <select id="semesterFilter" aria-label="Filter by Semester">
+          <option value="all">All Semesters</option>
+          <option value="Sem 1">Semester 1</option>
+          <option value="Sem 2">Semester 2</option>
+          <option value="Sem 3">Semester 3</option>
+          <option value="Sem 4">Semester 4</option>
+          <option value="Sem 5">Semester 5</option>
+          <option value="Sem 6">Semester 6</option>
+          <option value="Sem 7">Semester 7</option>
+          <option value="Sem 8">Semester 8</option>
+        </select>
+
+        <select id="sortSelect" aria-label="Sort Resources">
+          <option value="newest">Sort: Newest First</option>
+          <option value="upvotes">Sort: Most Upvoted</option>
+          <option value="downloads">Sort: Most Downloaded</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="results-meta" id="resultsMeta">SHOWING 0 OF 0 RESOURCES</div>
+
+    <!-- Split Workspace: Resource Grid + Quick Peek Inspector -->
+    <div class="workspace-grid" id="workspaceGrid">
+      <section class="cards-grid" id="resourceGrid">
+        <div class="empty-box">Loading study resources...</div>
+      </section>
+
+      <!-- Quick Peek Drawer (Sticky Sidebar on Desktop / Slide-up Sheet on Mobile) -->
+      <div class="peek-backdrop" id="peekBackdrop"></div>
+      <aside class="quick-peek" id="quickPeekPanel">
+        <div class="peek-grabber"></div>
+        <div class="peek-top">
+          <span class="peek-kicker">QUICK PEEK</span>
+          <div class="peek-top-right">
+            <span class="type-tag" id="peekCategory">PDF Notes</span>
+            <button type="button" class="peek-close-mobile" id="closePeekMobile" aria-label="Close Quick Peek">&times;</button>
+          </div>
+        </div>
+
+        <div id="peekContent">
+          <div class="peek-placeholder">
+            <i class="fa-regular fa-hand-pointer"></i>
+            <p>Tap any resource card to inspect details, preview, or download.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Community Feed (X-Style Notice Board with Replies & Fulfill Request) -->
+    <section class="feed-section" id="feedSection" style="display: none;">
+      <div class="feed-composer">
+        <div class="composer-top">
+          <div class="composer-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+          <div class="composer-inputs">
+            <div class="composer-meta-row">
+              <input type="text" id="noticeAuthor" placeholder="Your Name (e.g., Vaibhav)" maxlength="40" />
+              <select id="noticeTag" aria-label="Post tag">
+                <option value="Note Request">Note Request</option>
+                <option value="Exam Update">Exam Update</option>
+                <option value="Discussion">Discussion</option>
+              </select>
+            </div>
+            <textarea id="noticeContent" rows="3" maxlength="280" placeholder="Ask for notes, share exam dates, or post an update for classmates..."></textarea>
+          </div>
+        </div>
+        <div class="composer-foot">
+          <span class="char-counter" id="noticeCharCount">0 / 280</span>
+          <button type="button" class="btn-primary" id="postNoticeBtn">
+            <i class="fa-solid fa-paper-plane"></i> Post
+          </button>
+        </div>
+      </div>
+
+      <div class="feed-list" id="noticeFeedList">
+        <div class="empty-box">Loading community posts...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="upload-callout">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        <p>
+          <strong>Got good notes or past papers?</strong> Help your classmates ace their exams—log in and upload your PDFs, handwritten photo notes, or assignments to grow our shared archive.
+        </p>
+      </div>
+      <div class="footer-credit">
+        <span>Built by <strong>Vaibhav Rathod</strong></span>
+        <span>•</span>
+        <span>NoteVault Academic Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="authModalTitle">Login to Continue</h2>
+        <button type="button" class="icon-close" id="closeAuthModal">&times;</button>
+      </div>
+      <form id="authForm">
+        <div class="field">
+          <label for="authEmail">College or Personal Email *</label>
+          <input type="email" id="authEmail" required placeholder="student@college.edu" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password *</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" />
+        </div>
+        <p id="authError" class="form-error"></p>
+        <button type="submit" class="btn-primary btn-block" id="authSubmitBtn">Login</button>
+      </form>
+      <p class="modal-foot">
+        <span id="authSwitchText">Don't have an account?</span>
+        <a href="#" id="toggleAuthMode">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Share Study Material</h2>
+        <button type="button" class="icon-close" id="closeUploadModal">&times;</button>
+      </div>
+      <form id="uploadForm">
+        <div class="field">
+          <label for="title">Document Title *</label>
+          <input type="text" id="title" required placeholder="e.g., Data Structures & Algorithms Complete Notes" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="courseCode">Course Code</label>
+            <input type="text" id="courseCode" placeholder="e.g., CS301" />
+          </div>
+          <div class="field">
+            <label for="semester">Semester *</label>
+            <select id="semester" required>
+              <option value="Sem 1">Semester 1</option>
+              <option value="Sem 2">Semester 2</option>
+              <option value="Sem 3" selected>Semester 3</option>
+              <option value="Sem 4">Semester 4</option>
+              <option value="Sem 5">Semester 5</option>
+              <option value="Sem 6">Semester 6</option>
+              <option value="Sem 7">Semester 7</option>
+              <option value="Sem 8">Semester 8</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" required placeholder="e.g., Computer Science" />
+          </div>
+          <div class="field">
+            <label for="category">Category *</label>
+            <select id="category" required>
+              <option value="PDF Notes">PDF Notes</option>
+              <option value="Photo Notes">Photo Notes</option>
+              <option value="Assignments">Assignments</option>
+              <option value="Sample Papers">Sample Papers</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Short Summary (Optional)</label>
+          <textarea id="description" rows="2" placeholder="Topics covered, unit numbers, or exam tips..."></textarea>
+        </div>
+        <div class="field">
+          <label for="author">Contributor Name *</label>
+          <input type="text" id="author" required placeholder="e.g., Rohan Mehta" />
+        </div>
+        <div class="field">
+          <label for="fileInput">File (PDF, JPG, PNG — Max 50MB) *</label>
+          <input type="file" id="fileInput" accept=".pdf,image/png,image/jpeg,image/jpg" required />
+        </div>
+        <button type="submit" class="btn-primary btn-block" id="uploadSubmitBtn">Publish Resource</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Edit Study Material</h2>
+        <button type="button" class="icon-close" id="closeEditModal">&times;</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label for="editTitle">Document Title *</label>
+          <input type="text" id="editTitle" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="editCourseCode">Course Code</label>
+            <input type="text" id="editCourseCode" />
+          </div>
+          <div class="field">
+            <label for="editSemester">Semester *</label>
+            <select id="editSemester" required>
+              <option value="Sem 1">Semester 1</option>
+              <option value="Sem 2">Semester 2</option>
+              <option value="Sem 3">Semester 3</option>
+              <option value="Sem 4">Semester 4</option>
+              <option value="Sem 5">Semester 5</option>
+              <option value="Sem 6">Semester 6</option>
+              <option value="Sem 7">Semester 7</option>
+              <option value="Sem 8">Semester 8</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="editSubject">Subject *</label>
+            <input type="text" id="editSubject" required />
+          </div>
+          <div class="field">
+            <label for="editCategory">Category *</label>
+            <select id="editCategory" required>
+              <option value="PDF Notes">PDF Notes</option>
+              <option value="Photo Notes">Photo Notes</option>
+              <option value="Assignments">Assignments</option>
+              <option value="Sample Papers">Sample Papers</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="editDescription">Short Summary</label>
+          <textarea id="editDescription" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-block" id="editSubmitBtn">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Screen Document Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal-card modal-viewer">
+      <div class="modal-head">
+        <div>
+          <h2 id="previewTitle">Document Preview</h2>
+          <span class="viewer-sub" id="previewSubtitle"></span>
+        </div>
+        <button type="button" class="icon-close" id="closePreviewModal">&times;</button>
+      </div>
+      <div class="viewer-body" id="previewBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
