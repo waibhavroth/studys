@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "online.waibhav.notes.twa",
+        "sha256_cert_fingerprints": ["13:B2:F9:F5:54:8E:81:5A:63:02:DA:E2:8D:3B:6F:60:4B:BD:F7:B1:92:24:24:DB:91:63:66:51:E6:8D:8F:44"]
+      }
+    }]
