@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about Waibhav Roth, a software developer passionate about technology, programming, and building digital experiences.">
+  <meta name="author" content="Waibhav Roth">
+  <title>About | Waibhav Roth</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080d19;
+      --card: #111a2b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #263449;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 90px 0 65px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 7px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 30px;
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 65px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    section {
+      margin-bottom: 35px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    h2 {
+      font-size: 25px;
+      margin-bottom: 18px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .social-link {
+      display: block;
+      background: #172338;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 17px;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    .social-link:hover {
+      background: #1c344c;
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .social-link strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .social-link small {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .quote {
+      text-align: center;
+      padding: 35px;
+    }
+
+    .quote h2 {
+      margin-bottom: 10px;
+    }
+
+    .quote p {
+      font-size: 22px;
+      color: var(--text);
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 50px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--accent);
+      color: #080d19;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .back-top:hover {
+      background: white;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .hero {
+        padding: 65px 0 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="https://waibhav.online" class="logo">
+          Waibhav Roth
+        </a>
+        <a href="https://waibhav.online" class="nav-link">
+          Home →
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="hero">
+      <span class="hero-tag">SOFTWARE DEVELOPER</span>
+
+      <h1>Hello, I'm <span>Waibhav Roth</span></h1>
+
+      <p>
+        Passionate about technology, programming,
+        and building useful digital experiences.
+      </p>
+    </div>
+
+    <section class="card reveal">
+      <h2>About Me</h2>
+
+      <p>
+        Hello! I'm Waibhav Roth, a Software Developer
+        passionate about technology, programming,
+        and building useful digital experiences.
+      </p>
+
+      <p>
+        I enjoy exploring new technologies, developing
+        software solutions, experimenting with ideas,
+        and continuously improving my technical skills.
+      </p>
+
+      <p>
+        I believe in learning by building, solving problems,
+        and sharing knowledge with the developer community.
+      </p>
+    </section>
+
+    <section class="card reveal">
+      <h2>What I Do</h2>
+
+      <p>
+        My interests include software development,
+        web technologies, programming, and emerging
+        technologies.
+      </p>
+
+      <p>
+        I'm always exploring new tools, frameworks,
+        and technologies to expand my knowledge
+        and create better solutions.
+      </p>
+    </section>
+
+    <section class="card reveal">
+      <h2>Find Me Online</h2>
+
+      <div class="social-grid">
+
+        <a class="social-link"
+           href="https://waibhav.online"
+           target="_blank" rel="noopener noreferrer">
+          <strong>Personal Website</strong>
+          <small>waibhav.online</small>
+        </a>
+
+        <a class="social-link"
+           href="https://waibhavroth.link"
+           target="_blank" rel="noopener noreferrer">
+          <strong>Personal Domain</strong>
+          <small>waibhavroth.link</small>
+        </a>
+
+        <a class="social-link"
+           href="https://notes.waibhav.online"
+           target="_blank" rel="noopener noreferrer">
+          <strong>Notes & Knowledge</strong>
+          <small>notes.waibhav.online</small>
+        </a>
+
+        <a class="social-link"
+           href="https://github.com/waibhavroth"
+           target="_blank" rel="noopener noreferrer">
+          <strong>GitHub</strong>
+          <small>github.com/waibhavroth</small>
+        </a>
+
+        <a class="social-link"
+           href="https://huggingface.co/waibhavroth"
+           target="_blank" rel="noopener noreferrer">
+          <strong>Hugging Face</strong>
+          <small>huggingface.co/waibhavroth</small>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <h2>My Philosophy</h2>
+
+      <p>
+        I believe technology is constantly evolving,
+        and learning should never stop.
+      </p>
+
+      <p>
+        My goal is to keep building, experimenting,
+        learning, and contributing to the digital world.
+      </p>
+    </section>
+
+    <section class="card quote reveal">
+      <h2>My Motto</h2>
+      <p>Build. Learn. Experiment. Repeat.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      © <span id="year"></span> Waibhav Roth.
+      All rights reserved.
+    </p>
+    <p>Made with passion for technology.</p>
+  </footer>
+
+  <button
+    class="back-top"
+    id="backTop"
+    aria-label="Back to top"
+    title="Back to top">
+    ↑
+  </button>
+
+  <script>
+    // Automatically update copyright year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    // Back to top button
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.style.display =
+        window.scrollY > 300 ? "block" : "none";
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+</body>
+</html>
